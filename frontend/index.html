@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jzjazz · GeoTIFF 影像浏览器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>jzjazz</h1>
+        <p>GeoTIFF 影像浏览器</p>
+      </div>
+    </div>
+    <div class="actions">
+      <label class="btn primary" for="file-input">
+        打开影像
+        <input id="file-input" type="file" accept=".tif,.tiff,.geotiff,image/tiff" hidden />
+      </label>
+      <button id="btn-sample" class="btn ghost" type="button">加载示例</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="viewer-pane" aria-label="影像浏览">
+      <div id="dropzone" class="dropzone">
+        <div class="dropzone-inner">
+          <p class="drop-title">将 GeoTIFF 拖放到此处</p>
+          <p class="drop-sub">支持 .tif / .tiff，读取 CRS、仿射变换与波段信息，并浏览影像</p>
+          <label class="btn primary" for="file-input">选择文件</label>
+        </div>
+      </div>
+
+      <div id="viewer" class="viewer hidden" tabindex="0">
+        <canvas id="canvas"></canvas>
+        <div class="viewer-hud">
+          <div class="hud-left">
+            <span id="zoom-label">100%</span>
+            <span id="cursor-label">—</span>
+          </div>
+          <div class="hud-right">
+            <button id="btn-fit" class="btn tiny" type="button" title="适应窗口">适应</button>
+            <button id="btn-zoom-in" class="btn tiny" type="button" title="放大">+</button>
+            <button id="btn-zoom-out" class="btn tiny" type="button" title="缩小">−</button>
+            <button id="btn-reset" class="btn tiny" type="button" title="重置">1:1</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="status" class="status" role="status"></div>
+    </section>
+
+    <aside class="meta-pane" aria-label="地理信息头文件">
+      <div class="meta-head">
+        <h2>地理信息头文件</h2>
+        <p id="file-name">尚未打开影像</p>
+      </div>
+
+      <div id="band-controls" class="band-controls hidden">
+        <label>
+          显示波段
+          <select id="band-select"></select>
+        </label>
+      </div>
+
+      <div id="meta-empty" class="meta-empty">
+        打开 GeoTIFF 后，此处将显示坐标系、仿射变换、范围、波段统计与标签等头文件信息。
+      </div>
+
+      <div id="meta-content" class="meta-content hidden"></div>
+    </aside>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
