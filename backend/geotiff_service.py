@@ -32,6 +32,15 @@ def _safe_crs_info(crs: CRS | None) -> dict[str, Any]:
         name = crs.name
     except Exception:
         pass
+    wkt = crs.to_wkt()
+    if not name and wkt:
+        # Fallback: PROJCS["Name",...] or GEOGCS["Name",...]
+        for prefix in ('PROJCS["', 'GEOGCS["'):
+            if wkt.startswith(prefix):
+                end = wkt.find('"', len(prefix))
+                if end > len(prefix):
+                    name = wkt[len(prefix) : end]
+                break
     proj4 = None
     try:
         proj4 = crs.to_proj4()
@@ -39,7 +48,7 @@ def _safe_crs_info(crs: CRS | None) -> dict[str, Any]:
         pass
     return {
         "present": True,
-        "wkt": crs.to_wkt(),
+        "wkt": wkt,
         "epsg": epsg,
         "proj4": proj4,
         "name": name,
