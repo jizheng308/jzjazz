@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ogp.local/schemas/qa-report.json",
+  "title": "QAReport",
+  "type": "object",
+  "required": ["run_id", "passed", "checks", "created_at"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "scope": {
+      "type": "string",
+      "enum": ["sample", "full"]
+    },
+    "passed": { "type": "boolean" },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "passed", "actual", "budget"],
+        "properties": {
+          "code": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "actual": {},
+          "budget": {},
+          "artifact_id": { "type": ["string", "null"] },
+          "suggest_stage": {
+            "type": ["string", "null"]
+          },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "suggested_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

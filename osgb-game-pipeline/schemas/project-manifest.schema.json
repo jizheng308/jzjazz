@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ogp.local/schemas/project-manifest.json",
+  "title": "ProjectManifest",
+  "type": "object",
+  "required": ["project_id", "osgb_root", "tile_count", "bbox", "created_at"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "osgb_root": { "type": "string" },
+    "tile_count": { "type": "integer", "minimum": 0 },
+    "lod_depth": { "type": "integer", "minimum": 0 },
+    "bbox": {
+      "type": "object",
+      "required": ["min", "max"],
+      "properties": {
+        "min": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "max": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "crs_hint": { "type": ["string", "null"] },
+    "sample_tiles": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tile_id", "code", "message"],
+        "properties": {
+          "tile_id": { "type": "string" },
+          "code": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

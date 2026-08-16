@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ogp.local/schemas/artifact.json",
+  "title": "Artifact",
+  "type": "object",
+  "required": [
+    "artifact_id",
+    "kind",
+    "path",
+    "stage",
+    "checksum",
+    "metrics"
+  ],
+  "properties": {
+    "artifact_id": { "type": "string" },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "manifest",
+        "mesh",
+        "texture",
+        "lod_set",
+        "partition_map",
+        "collider",
+        "engine_package",
+        "qa_report",
+        "review_brief"
+      ]
+    },
+    "path": { "type": "string" },
+    "stage": { "type": "string" },
+    "parent_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "checksum": { "type": "string" },
+    "params": { "type": "object" },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "triangles": { "type": "integer" },
+        "drawcalls": { "type": "integer" },
+        "texture_mb": { "type": "number" },
+        "filesize_mb": { "type": "number" }
+      }
+    }
+  }
+}

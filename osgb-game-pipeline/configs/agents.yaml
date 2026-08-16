@@ -1,0 +1,48 @@
+agents:
+  director:
+    role: director
+    model: llm
+    max_retries: 3
+    sample_first: true
+
+  intake:
+    role: intake
+    model: tool_primary
+    tools: [scan_osgb_tree, estimate_cost]
+
+  convert:
+    role: convert
+    model: tool_primary
+    tools: [convert_tile, validate_mesh]
+    on_failure: diagnose_with_llm
+
+  optimize:
+    role: optimize
+    model: hybrid
+    tools: [simplify, build_lod, compress_textures, merge_by_material]
+    tune_strategy: budget_binary_search
+
+  partition:
+    role: partition
+    model: rules
+    tools: [cluster_tiles, build_load_graph]
+
+  collide:
+    role: collide
+    model: tool_primary
+    tools: [voxel_collision_approx, extract_ground_proxy]
+
+  engine_pack:
+    role: pack
+    model: rules
+    adapters: [unity, unreal, web]
+
+  qa:
+    role: qa
+    model: rules
+    tools: [check_metrics, suggest_rollback]
+
+  reviewer:
+    role: reviewer
+    model: llm
+    tools: [summarize_run, list_risk_tiles, draft_gate_brief]

@@ -1,0 +1,26 @@
+# Example job: Pingyao ancient city sample street
+# Fill osgb_root with your local Production_1 path before running.
+
+extends: ../configs/pipeline.default.yaml
+
+project:
+  name: pingyao-2021-sample-street
+
+input:
+  osgb_root: "E:/Data_/平遥古城/2021平遥古城模型/Production_1"
+  sample_mode: true
+  sample_tile_limit: 8
+  # Optional explicit sample list overrides limit-based picking:
+  # sample_tiles: ["Tile_+000_+000", "Tile_+000_+001"]
+
+target:
+  engine: unity
+  platform: pc
+
+budget:
+  max_triangles_per_block: 400000
+  max_texture_mb_per_block: 96
+  streaming_radius_m: 80
+
+notes: |
+  先跑样板街区验证轴系、尺度、减面观感，再打开 sample_mode: false 全量扩跑。

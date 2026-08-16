@@ -1,0 +1,44 @@
+# Default pipeline config for OSGB → game scene
+
+project:
+  name: pingyao-sample
+  workspace: ./workspace-run
+
+input:
+  osgb_root: null  # e.g. E:/Data_/平遥古城/.../Production_1
+  sample_mode: true
+  sample_tile_limit: 8
+
+target:
+  engine: unity  # unity | unreal | web
+  platform: pc   # pc | mobile | web | vr
+  intermediate_format: gltf
+
+budget:
+  max_triangles_per_block: 500000
+  max_texture_mb_per_block: 128
+  max_drawcalls_per_block: 80
+  lod_levels: [1.0, 0.35, 0.12]
+  streaming_radius_m: 120
+  min_simplify_ratio: 0.05
+
+orchestration:
+  max_parallel_tiles: 4
+  max_retries: 3
+  fail_tile_ratio_abort: 0.05
+  cache_tools: true
+
+gates:
+  require_g0: true
+  require_g1: true
+  require_g2: true
+  auto_approve_gates: false  # CI/dry-run may set true
+
+stages:
+  intake: { enabled: true }
+  convert: { enabled: true }
+  optimize: { enabled: true }
+  partition: { enabled: true }
+  collide: { enabled: true }
+  pack: { enabled: true }
+  qa: { enabled: true }
