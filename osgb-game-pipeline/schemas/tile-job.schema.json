@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ogp.local/schemas/tile-job.json",
+  "title": "TileJob",
+  "type": "object",
+  "required": ["job_id", "run_id", "tile_id", "stage", "status"],
+  "properties": {
+    "job_id": { "type": "string" },
+    "run_id": { "type": "string" },
+    "tile_id": { "type": "string" },
+    "source_path": { "type": "string" },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "intake",
+        "convert",
+        "optimize",
+        "partition",
+        "collide",
+        "pack",
+        "qa"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "planned",
+        "running",
+        "awaiting_human",
+        "succeeded",
+        "failed",
+        "skipped"
+      ]
+    },
+    "params": { "type": "object" },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "retries": { "type": "integer", "minimum": 0 },
+    "error": { "type": ["string", "null"] }
+  }
+}

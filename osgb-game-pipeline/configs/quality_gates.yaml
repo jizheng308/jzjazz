@@ -1,0 +1,42 @@
+quality_gates:
+  GEO_TRI:
+    metric: triangles
+    compare: lte
+    budget_key: max_triangles_per_block
+    suggest_stage: optimize
+
+  TEX_MEM:
+    metric: texture_mb
+    compare: lte
+    budget_key: max_texture_mb_per_block
+    suggest_stage: optimize
+
+  DC_COUNT:
+    metric: drawcalls
+    compare: lte
+    budget_key: max_drawcalls_per_block
+    suggest_stage: optimize
+
+  EMPTY:
+    metric: triangles
+    compare: gt
+    absolute: 0
+    suggest_stage: convert
+
+  COLLIDER:
+    metric: has_collider
+    compare: eq
+    absolute: true
+    suggest_stage: collide
+
+  PACK:
+    metric: pack_valid
+    compare: eq
+    absolute: true
+    suggest_stage: pack
+
+  SCALE:
+    metric: unit_scale_ok
+    compare: eq
+    absolute: true
+    suggest_stage: convert
